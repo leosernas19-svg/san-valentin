@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Andrea 💖 Mi San Valentín</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Comic Sans MS', cursive;
+        background: linear-gradient(180deg, #ffd1e8, #fff);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        text-align: center;
+    }
+
+    .pantalla {
+        display: none;
+        padding: 20px;
+        max-width: 420px;
+        animation: aparecer 1s ease;
+    }
+
+    .activa {
+        display: block;
+    }
+
+    @keyframes aparecer {
+        from { opacity: 0; transform: scale(0.9); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    h1, h2 {
+        color: #ff2f92;
+    }
+
+    .imagenes {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin: 20px 0;
+    }
+
+    .imagenes img {
+        width: 130px;
+        animation: flotar 2s infinite alternate;
+    }
+
+    @keyframes flotar {
+        from { transform: translateY(0); }
+        to { transform: translateY(-15px); }
+    }
+
+    button {
+        border: none;
+        padding: 15px 28px;
+        font-size: 20px;
+        border-radius: 30px;
+        cursor: pointer;
+        margin: 10px;
+        font-family: 'Comic Sans MS', cursive;
+    }
+
+    #si {
+        background: #ff2f92;
+        color: white;
+        transition: transform 0.3s;
+    }
+
+    #no {
+        background: #d3d3d3;
+    }
+
+    .mensaje {
+        font-size: 18px;
+        color: #ff1f7a;
+        margin-top: 10px;
+    }
+
+    .poema {
+        font-size: 16px;
+        color: #ff4f9a;
+        margin-top: 15px;
+        line-height: 1.6;
+    }
+
+    .corazon {
+        font-size: 30px;
+        animation: latido 1s infinite;
+    }
+
+    @keyframes latido {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.2); }
+        100% { transform: scale(1); }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- 🎶 MÚSICA ROMÁNTICA -->
+<audio autoplay loop>
+    <source src="https://dl.sndup.net/q2y3/Entrega%20Total%20-%20Javier%20Solis.mp3" type="audio/mpeg">
+</audio>
+
+<div id="pantalla1" class="pantalla activa">
+    <h1>💌 Andrea 💌</h1>
+    <h2>¿Quieres ser mi San Valentín?</h2>
+
+    <div class="imagenes">
+        <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+        <img src="https://media.giphy.com/media/fxsqOYnIMEefC/giphy.gif">
+    </div>
+
+    <button id="si">💖 Sí 💖</button>
+    <button id="no">🙈 No</button>
+</div>
+
+<div id="pantalla2" class="pantalla">
+    <h2>🎀 Muchas gracias, Kitty novia 🎀</h2>
+
+    <p class="mensaje">
+        Andrea…<br><br>
+        Te amo con todo mi corazón.<br>
+        Eres lo mejor que me pasó en esta vida.
+    </p>
+
+    <div class="poema">
+        Desde que llegaste cambió mi destino,<br>
+        llenaste de luz cada uno de mis días.<br>
+        Si amar es entregarlo todo sin medida,<br>
+        entonces mi amor por ti es eterno.<br><br>
+        Hoy, mañana y siempre…<br>
+        soy tuyo 💖
+    </div>
+
+    <div class="corazon">💗💗💗</div>
+</div>
+
+<script>
+    const botonSi = document.getElementById("si");
+    const botonNo = document.getElementById("no");
+    let escala = 1;
+
+    botonNo.addEventListener("click", () => {
+        escala += 0.35;
+        botonSi.style.transform = `scale(${escala})`;
+    });
+
+    botonSi.addEventListener("click", () => {
+        document.getElementById("pantalla1").classList.remove("activa");
+        document.getElementById("pantalla2").classList.add("activa");
+    });
+</script>
+
+</body>
+</html>
